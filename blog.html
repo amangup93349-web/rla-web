@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog & Updates — Rankers & Learners Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Blogs and updates from Rankers &amp; Learners Academy, Mira Road (E) — Std IX–X, FYJC/SYJC Commerce, CA/CS/CMA Foundation.">
+<meta property="og:title" content="Blogs &amp; Updates — Rankers &amp; Learners Academy">
+<meta property="og:description" content="Std IX–X | FYJC/SYJC Commerce | CA/CS/CMA Foundation | Mira Road (E)">
+<meta property="og:image" content="https://amangup93349-web.github.io/rla-web/assets/logo/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=40">
+</head>
+<body>
+
+<div class="mesh"></div>
+
+<header class="banner">
+  <div class="banner-inner">
+    <div class="brand">
+      <img src="assets/logo/logo.png" alt="Rankers & Learners Academy logo" class="brand-mark">
+      <div>
+        <div class="brand-name"><span class="brand-teal">Rankers</span> <span class="brand-black">&amp;</span> <span class="brand-mauve">Learners</span> <span class="brand-black">Academy</span></div>
+        <div class="brand-tag">Learn from Professionals, not just Professors</div>
+      </div>
+    </div>
+    <nav id="mainNav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#offer">Courses</a>
+      <a href="index.html#founders">Founders</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#resources">Resources</a>
+      <a href="index.html#reviews">Feedback</a>
+      <a href="index.html#admissions">Admissions</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="hamburger-btn" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="blog-archive-page">
+  <div class="blog-archive-heading">
+    <a class="blog-back" href="index.html#blog" aria-label="Back to homepage">←</a>
+    <div><div class="eyebrow">From the Desk</div><h2>Blogs &amp; Updates</h2><div class="rule"></div></div>
+  </div>
+  <div class="blog-archive-toolbar">
+    <nav class="blog-type-tabs" aria-label="Choose blogs or updates">
+      <button class="blog-type-tab" id="blogs-tab" type="button" role="tab" aria-selected="true">Blogs</button>
+      <button class="blog-type-tab" id="updates-tab" type="button" role="tab" aria-selected="false">Updates</button>
+    </nav>
+    <div class="blog-archive-tools">
+      <!-- To show the result count again, restore this line and uncomment its update in js/render.js.
+      <p class="blog-result-count" id="blog-result-count"></p>
+      -->
+      <div class="blog-update-filter" id="update-filter-control" hidden>
+        <button class="blog-filter-toggle" id="update-filter-toggle" type="button" aria-expanded="false" aria-controls="update-filter-menu">Filter ▾</button>
+        <div class="blog-filter-menu" id="update-filter-menu" hidden>
+          <span class="blog-filter-label">Filter</span>
+          <div class="blog-filter-options" id="update-standard-options" role="group" aria-label="Filter posts by standard"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="blog-archive-list" id="all-blog-list" aria-live="polite"><!-- filled from data/blog.js and data/updates.js --></div>
+</section>
+
+<div id="blog-modal-overlay" class="blog-modal-overlay" onclick="if(event.target===this) closeBlogModal()">
+  <div class="blog-modal-box">
+    <button type="button" class="lightbox-close blog-close" aria-label="Close blog popup" onclick="closeBlogModal()">&times;</button>
+    <div id="blog-modal-meta"></div>
+    <h3 id="blog-modal-title"></h3>
+    <div id="blog-modal-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4 style="display:flex;align-items:center;gap:4px;">
+        <img src="assets/logo/logo.png" alt="Logo" class="footer-logo">
+        <span style="display:flex;flex-direction:column;align-items:center;line-height:1;">
+          <span style="white-space:nowrap;"><span class="brand-teal">Rankers</span> <span class="brand-black">&amp;</span> <span class="brand-mauve">Learners</span></span>
+          <span class="brand-black" style="margin-top:2px;">Academy</span>
+        </span>
+      </h4>
+      <p>Learn from Professionals, not just Professors.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p id="footer-phones"><!-- filled from data/branches.js --></p>
+      <p id="footer-email"><!-- filled from data/branches.js --></p>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <p id="footer-instagram"><!-- filled from data/branches.js --></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Rankers &amp; Learners Academy. All rights reserved.</div>
+</footer>
+
+<script src="data/blog.js?v=12"></script>
+<script src="data/updates.js?v=1"></script>
+<script src="data/branches.js?v=8"></script>
+<script src="js/render.js?v=27"></script>
+
+</body>
+</html>
