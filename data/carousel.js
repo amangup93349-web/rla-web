@@ -14,7 +14,7 @@ const CAROUSEL_DATA = {
 
   // Text shown above the video/photos in the hero card. Edit here.
   heroText: [
-    "Rankers & Learners Academy is a coaching institute in Mira Road built on one simple idea — learn from professionals, not just professors. Founded by a CA Finalist and a Chartered Accountant, we train students for Std. IX & X, FYJC/SYJC Commerce, and CA/CS/CMA Foundation, with small batches, weekly tests, and faculty who've actually worked in the field they teach."
+    "Rankers & Learners Academy is a coaching institute in Mira Road built on one simple idea — learn from professionals, not just professors. Founded by a CA Finalist and a Chartered Accountant, we train students for Std. X, FYJC/SYJC Commerce, and CA/CS/CMA Foundation, with small batches, weekly tests, and faculty who've actually worked in the field they teach."
   ],
 
   images: [

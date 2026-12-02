@@ -350,7 +350,7 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
     let activeStandard = "all";
     const standards = [...new Set(ALL_BLOG_DATA.flatMap(post => postStandards(post)))]
       .filter(standard => standard !== "All Students");
-    const standardOrder = ["Std IX", "Std X", "FYJC", "SYJC", "CA", "CS", "CMA"];
+    const standardOrder = ["Std X", "FYJC", "SYJC", "CA", "CS", "CMA"];
     standards.sort((a, b) => (standardOrder.indexOf(a) < 0 ? 99 : standardOrder.indexOf(a)) - (standardOrder.indexOf(b) < 0 ? 99 : standardOrder.indexOf(b)));
     standardOptions.innerHTML = [{ value: "all", label: "All" }, ...standards.map(value => ({ value, label: value }))]
       .map(option => `<button class="blog-filter-chip" type="button" data-standard="${escapeHTML(option.value)}" aria-pressed="${option.value === activeStandard}">${escapeHTML(option.label)}</button>`).join("");

@@ -7,7 +7,7 @@ const COURSES_DATA = {
 
   // The 3 tiles under "What We Offer"
   offerings: [
-    { title: "Std. IX & X", subtitle: "SSC / CBSE / ICSE" },
+    { title: "Std. X", subtitle: "SSC / CBSE / ICSE" },
     { title: "FYJC / SYJC", subtitle: "Commerce" },
     { title: "CA / CS / CMA", subtitle: "Foundation" }
   ],

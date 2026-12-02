@@ -19,7 +19,7 @@ const UPDATE_DATA = [
     homeOrder: 4,
     type: "update",
     date: "2026-11-22",
-    standards: ["Std IX", "Std X"],
+    standards: ["Std X"],
     tag: "Academy News",
     title: "Updated class timetable for this month",
     excerpt: "See the latest schedule for weekday and weekend classes.",
