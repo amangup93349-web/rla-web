@@ -38,7 +38,7 @@ const RESOURCES_DATA = [
             { label: "", file: "assets/resources/STD X/Textbook/History/History.pdf" }] },
           { name: "Geography", files: [
             { label: "", file: "assets/resources/STD X/Textbook/Geography/Geography.pdf" }] },
-          { name: "Information & Communication Technology", files: [] }
+         // { name: "Information & Communication Technology", files: [] }
         ]
       },
       {
