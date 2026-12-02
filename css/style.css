@@ -864,3 +864,8 @@ section[id]{scroll-margin-top:95px;}
   #mentors-list{gap:12px;}
   #mentors-list > .mentor-card{flex-basis:calc((100% - 12px) / 2);}
 }
+@media (max-width: 340px) {
+  #resource-modal-overlay .resource-tile-grid > .resource-tile {
+    flex-basis: 100%;
+  }
+}

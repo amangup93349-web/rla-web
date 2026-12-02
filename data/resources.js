@@ -37,8 +37,7 @@ const RESOURCES_DATA = [
           { name: "History & Political Science", files: [
             { label: "", file: "assets/resources/STD X/Textbook/History/History.pdf" }] },
           { name: "Geography", files: [
-            { label: "", file: "assets/resources/STD X/Textbook/Geography/Geography.pdf" }] },
-         // { name: "Information & Communication Technology", files: [] }
+            { label: "", file: "assets/resources/STD X/Textbook/Geography/Geography.pdf" }] }
         ]
       },
       {
@@ -111,60 +110,55 @@ const RESOURCES_DATA = [
             { label: "2023", file: "assets/resources/STD X/PYQ/2023/Geography.pdf" },
             { label: "2022", file: "assets/resources/STD X/PYQ/2022/Geography.pdf" }
           ] },
-         // { name: "Information & Communication Technology", files: [] }
-        ]
+         ]
       },
       {
         type: "Important Questions",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-english.pdf" }] },
-          { name: "Marathi", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-marathi.pdf" }] },
-          { name: "Hindi", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-hindi.pdf" }] },
-          { name: "Mathematics", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-mathematics.pdf" }] },
-          { name: "Science & Technology", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-science-and-technology.pdf" }] },
-          { name: "History & Political Science", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-history-and-political-science.pdf" }] },
-          { name: "Geography & Economics", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-geography-and-economics.pdf" }] },
-          //{ name: "Information & Communication Technology", files: [{ label: "2024", file: "assets/resources/std-x-important-questions-information-and-communication-technology.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Marathi", files: [] },
+          { name: "Hindi", files: [] },
+          { name: "Mathematics", files: [] },
+          { name: "Science & Technology", files: [] },
+          { name: "History & Political Science", files: [] },
+          { name: "Geography & Economics", files: [] },
+          ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/std-x-notes-english.pdf" }] },
-          { name: "Marathi", files: [{ label: "2024", file: "assets/resources/std-x-notes-marathi.pdf" }] },
-          { name: "Hindi", files: [{ label: "2024", file: "assets/resources/std-x-notes-hindi.pdf" }] },
-          { name: "Mathematics", files: [{ label: "2024", file: "assets/resources/std-x-notes-mathematics.pdf" }] },
-          { name: "Science & Technology", files: [{ label: "2024", file: "assets/resources/std-x-notes-science-and-technology.pdf" }] },
-          { name: "History & Political Science", files: [{ label: "2024", file: "assets/resources/std-x-notes-history-and-political-science.pdf" }] },
-          { name: "Geography & Economics", files: [{ label: "2024", file: "assets/resources/std-x-notes-geography-and-economics.pdf" }] },
-          //{ name: "Information & Communication Technology", files: [{ label: "2024", file: "assets/resources/std-x-notes-information-and-communication-technology.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Marathi", files: [] },
+          { name: "Hindi", files: [] },
+          { name: "Mathematics", files: [] },
+          { name: "Science & Technology", files: [] },
+          { name: "History & Political Science", files: [] },
+          { name: "Geography & Economics", files: [] },
+          ]
       },
       {
         type: "Objective booklet",
-        subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-english.pdf" }] },
-          { name: "Marathi", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-marathi.pdf" }] },
-          { name: "Hindi", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-hindi.pdf" }] },
-          { name: "Mathematics", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-mathematics.pdf" }] },
-          { name: "Science & Technology", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-science-and-technology.pdf" }] },
-          { name: "History & Political Science", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-history-and-political-science.pdf" }] },
-          { name: "Geography & Economics", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-geography-and-economics.pdf" }] },
-          //{ name: "Information & Communication Technology", files: [{ label: "2024", file: "assets/resources/std-x-objective-booklet-information-and-communication-technology.pdf" }] }
-        ]
+       subjects: [
+          { name: "English", files: [] },
+          { name: "Marathi", files: [] },
+          { name: "Hindi", files: [] },
+          { name: "Mathematics", files: [] },
+          { name: "Science & Technology", files: [] },
+          { name: "History & Political Science", files: [] },
+          { name: "Geography & Economics", files: [] },
+          ]
       },
       {
         type: "Others",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/std-x-notes-english.pdf" }] },
-          { name: "Marathi", files: [{ label: "2024", file: "assets/resources/std-x-notes-marathi.pdf" }] },
-          { name: "Hindi", files: [{ label: "2024", file: "assets/resources/std-x-notes-hindi.pdf" }] },
-          { name: "Mathematics", files: [{ label: "2024", file: "assets/resources/std-x-notes-mathematics.pdf" }] },
-          { name: "Science & Technology", files: [{ label: "2024", file: "assets/resources/std-x-notes-science-and-technology.pdf" }] },
-          { name: "History & Political Science", files: [{ label: "2024", file: "assets/resources/std-x-notes-history-and-political-science.pdf" }] },
-          { name: "Geography & Economics", files: [{ label: "2024", file: "assets/resources/std-x-notes-geography-and-economics.pdf" }] },
-          //{ name: "Information & Communication Technology", files: [{ label: "2024", file: "assets/resources/std-x-notes-information-and-communication-technology.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Marathi", files: [] },
+          { name: "Hindi", files: [] },
+          { name: "Mathematics", files: [] },
+          { name: "Science & Technology", files: [] },
+          { name: "History & Political Science", files: [] },
+          { name: "Geography & Economics", files: [] },
+          ]
       }
     ]
   },
@@ -197,57 +191,57 @@ const RESOURCES_DATA = [
       {
         type: "Model Question Papers",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-model-question-papers-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Important Questions",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-important-questions-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Objective booklet",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Others",
-        subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/fyjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+       subjects: [
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       }
     ]
   },
@@ -334,46 +328,46 @@ const RESOURCES_DATA = [
       {
         type: "Important Questions",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-important-questions-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Objective booklet",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       },
       {
         type: "Others",
         subjects: [
-          { name: "English", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-english.pdf" }] },
-          { name: "Economics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-economics.pdf" }] },
-          { name: "Book-Keeping & Accountancy", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-book-keeping-and-accountancy.pdf" }] },
-          { name: "Organisation of Commerce & Management", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-organisation-of-commerce-and-management.pdf" }] },
-          { name: "Secretarial Practice", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-secretarial-practice.pdf" }] },
-          { name: "Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/syjc-commerce-notes-mathematics-and-statistics.pdf" }] }
-        ]
+          { name: "English", files: [] },
+          { name: "Economics", files: [] },
+          { name: "Book-Keeping & Accountancy", files: [] },
+          { name: "Organisation of Commerce & Management", files: [] },
+          { name: "Secretarial Practice", files: [] },
+          { name: "Mathematics & Statistics", files: [] }
+          ]
       }
     ]
   },
@@ -480,37 +474,37 @@ const RESOURCES_DATA = [
       {
         type: "Important Questions",
         subjects: [
-          { name: "Accounting", files: [{ label: "2024", file: "assets/resources/ca-foundation-important-questions-accounting.pdf" }] },
-          { name: "Business Laws", files: [{ label: "2024", file: "assets/resources/ca-foundation-important-questions-business-laws.pdf" }] },
-          { name: "Quantitative Aptitude", files: [{ label: "2024", file: "assets/resources/ca-foundation-important-questions-quantitative-aptitude.pdf" }] },
-          { name: "Business Economics", files: [{ label: "2024", file: "assets/resources/ca-foundation-important-questions-business-economics.pdf" }] }
+          { name: "Accounting", files: [] },
+          { name: "Business Laws", files: [] },
+          { name: "Quantitative Aptitude", files: [] },
+          { name: "Business Economics", files: [] }
         ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "Accounting", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-accounting.pdf" }] },
-          { name: "Business Laws", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-laws.pdf" }] },
-          { name: "Quantitative Aptitude", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-quantitative-aptitude.pdf" }] },
-          { name: "Business Economics", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-economics.pdf" }] }
+          { name: "Accounting", files: [] },
+          { name: "Business Laws", files: [] },
+          { name: "Quantitative Aptitude", files: [] },
+          { name: "Business Economics", files: [] }
         ]
       },
       {
         type: "Objective booklet",
         subjects: [
-          { name: "Accounting", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-accounting.pdf" }] },
-          { name: "Business Laws", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-laws.pdf" }] },
-          { name: "Quantitative Aptitude", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-quantitative-aptitude.pdf" }] },
-          { name: "Business Economics", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-economics.pdf" }] }
+          { name: "Accounting", files: [] },
+          { name: "Business Laws", files: [] },
+          { name: "Quantitative Aptitude", files: [] },
+          { name: "Business Economics", files: [] }
         ]
       },
       {
         type: "Others",
         subjects: [
-          { name: "Accounting", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-accounting.pdf" }] },
-          { name: "Business Laws", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-laws.pdf" }] },
-          { name: "Quantitative Aptitude", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-quantitative-aptitude.pdf" }] },
-          { name: "Business Economics", files: [{ label: "2024", file: "assets/resources/ca-foundation-notes-business-economics.pdf" }] }
+          { name: "Accounting", files: [] },
+          { name: "Business Laws", files: [] },
+          { name: "Quantitative Aptitude", files: [] },
+          { name: "Business Economics", files: [] }
         ]
       }
     ]
@@ -556,37 +550,37 @@ const RESOURCES_DATA = [
       {
         type: "Important Questions",
         subjects: [
-          { name: "Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cseet-important-questions-business-communication.pdf" }] },
-          { name: "Fundamentals of Accounting", files: [{ label: "2024", file: "assets/resources/cs-cseet-important-questions-fundamentals-of-accounting.pdf" }] },
-          { name: "Economic and Business Environment", files: [{ label: "2024", file: "assets/resources/cs-cseet-important-questions-economic-and-business-environment.pdf" }] },
-          { name: "Business Laws & Management", files: [{ label: "2024", file: "assets/resources/cs-cseet-important-questions-business-laws-and-management.pdf" }] },
+          { name: "Business Communication", files: [] },
+          { name: "Fundamentals of Accounting", files: [] },
+          { name: "Economic and Business Environment", files: [] },
+          { name: "Business Laws & Management", files: [] },
           ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Accounting", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Economic and Business Environment", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-economic-and-business-environment.pdf" }] },
-          { name: "Business Laws & Management", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-laws-and-management.pdf" }] },
+          { name: "Business Communication", files: [] },
+          { name: "Fundamentals of Accounting", files: [] },
+          { name: "Economic and Business Environment", files: [] },
+          { name: "Business Laws & Management", files: [] },
           ]
       },
       {
         type: "Objective booklet",
         subjects: [
-          { name: "Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Accounting", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Economic and Business Environment", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-economic-and-business-environment.pdf" }] },
-          { name: "Business Laws & Management", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-laws-and-management.pdf" }] },
+          { name: "Business Communication", files: [] },
+          { name: "Fundamentals of Accounting", files: [] },
+          { name: "Economic and Business Environment", files: [] },
+          { name: "Business Laws & Management", files: [] },
           ]
       },
       {
         type: "Others",
         subjects: [
-          { name: "Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Accounting", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Economic and Business Environment", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-economic-and-business-environment.pdf" }] },
-          { name: "Business Laws & Management", files: [{ label: "2024", file: "assets/resources/cs-cseet-notes-business-laws-and-management.pdf" }] },
+          { name: "Business Communication", files: [] },
+          { name: "Fundamentals of Accounting", files: [] },
+          { name: "Economic and Business Environment", files: [] },
+          { name: "Business Laws & Management", files: [] },
           ]
       }
     ]
@@ -644,37 +638,37 @@ const RESOURCES_DATA = [
       {
         type: "Important Questions",
         subjects: [
-          { name: "Fundamentals of Business Laws and Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-important-questions-business-communication.pdf" }] },
-          { name: "Fundamentals of Financial and Cost Accounting", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-important-questions-fundamentals-of-accounting.pdf" }] },
-          { name: "Fundamentals of Business Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-important-questions-business-mathematics-and-statistics.pdf" }] },
-          { name: "Fundamentals of Business Economics & Management", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-important-questions-business-economics-and-management.pdf" }] }
+          { name: "Fundamentals of Business Laws and Business Communication", files: [] },
+          { name: "Fundamentals of Financial and Cost Accounting", files: [] },
+          { name: "Fundamentals of Business Mathematics & Statistics", files: [] },
+          { name: "Fundamentals of Business Economics & Management", files: [] }
         ]
       },
       {
         type: "Notes 🌟",
         subjects: [
-          { name: "Fundamentals of Business Laws and Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Financial and Cost Accounting", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Fundamentals of Business Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-mathematics-and-statistics.pdf" }] },
-          { name: "Fundamentals of Business Economics & Management", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-economics-and-management.pdf" }] }
+          { name: "Fundamentals of Business Laws and Business Communication", files: [] },
+          { name: "Fundamentals of Financial and Cost Accounting", files: [] },
+          { name: "Fundamentals of Business Mathematics & Statistics", files: [] },
+          { name: "Fundamentals of Business Economics & Management", files: [] }
         ]
       },
       {
         type: "Objective booklet",
         subjects: [
-          { name: "Fundamentals of Business Laws and Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Financial and Cost Accounting", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Fundamentals of Business Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-mathematics-and-statistics.pdf" }] },
-          { name: "Fundamentals of Business Economics & Management", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-economics-and-management.pdf" }] }
+          { name: "Fundamentals of Business Laws and Business Communication", files: [] },
+          { name: "Fundamentals of Financial and Cost Accounting", files: [] },
+          { name: "Fundamentals of Business Mathematics & Statistics", files: [] },
+          { name: "Fundamentals of Business Economics & Management", files: [] }
         ]
       },
       {
         type: "Others",
         subjects: [
-          { name: "Fundamentals of Business Laws and Business Communication", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-business-communication.pdf" }] },
-          { name: "Fundamentals of Financial and Cost Accounting", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-accounting.pdf" }] },
-          { name: "Fundamentals of Business Mathematics & Statistics", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-mathematics-and-statistics.pdf" }] },
-          { name: "Fundamentals of Business Economics & Management", files: [{ label: "2024", file: "assets/resources/cs-cma-foundation-notes-fundamentals-of-business-economics-and-management.pdf" }] }
+          { name: "Fundamentals of Business Laws and Business Communication", files: [] },
+          { name: "Fundamentals of Financial and Cost Accounting", files: [] },
+          { name: "Fundamentals of Business Mathematics & Statistics", files: [] },
+          { name: "Fundamentals of Business Economics & Management", files: [] }
         ]
       }
     ]

@@ -65,8 +65,16 @@ function initSlider(track, options) {
     track.style.transform = `translateX(${x}px)`;
   };
   const reflow = () => void track.offsetWidth;
-  const updateArrows = () => shell.classList.toggle("no-slide", !canSlide());
-  const finishNext = () => { track.append(track.firstElementChild); setX(0, false); reflow(); moving = false; };
+  const syncSlideTabStops = () => {
+    [...track.children].forEach((card, i) => {
+      if (card.matches("[data-blog-index]")) card.tabIndex = i < visible() ? 0 : -1;
+    });
+  };
+  const updateArrows = () => {
+    shell.classList.toggle("no-slide", !canSlide());
+    syncSlideTabStops();
+  };
+  const finishNext = () => { track.append(track.firstElementChild); setX(0, false); reflow(); moving = false; syncSlideTabStops(); };
 
   function goNext() {
     if (moving || !canSlide()) return;
@@ -79,6 +87,7 @@ function initSlider(track, options) {
     moving = true;
     const d = step();
     track.prepend(track.lastElementChild);
+    syncSlideTabStops();
     setX(-d, false); reflow();
     setX(0, true);
     setTimeout(() => { track.style.transition = "none"; moving = false; }, opts.speed + 30);
@@ -117,6 +126,7 @@ function initSlider(track, options) {
     suppressClick = true; setTimeout(() => { suppressClick = false; }, 80);
     lastManual = Date.now();
     moving = true;
+    syncSlideTabStops();
     const threshold = Math.min(80, stepPx * 0.2);
     if (prepared) {
       if (dragDX > threshold) {                       // go to previous card
@@ -124,7 +134,7 @@ function initSlider(track, options) {
         setTimeout(() => { track.style.transition = "none"; prepared = false; moving = false; }, opts.speed + 30);
       } else {                                        // not enough - put it back
         setX(-stepPx, true);
-        setTimeout(() => { track.append(track.firstElementChild); setX(0, false); reflow(); prepared = false; moving = false; }, opts.speed + 30);
+        setTimeout(() => { track.append(track.firstElementChild); setX(0, false); reflow(); prepared = false; moving = false; syncSlideTabStops(); }, opts.speed + 30);
       }
     } else if (dragDX < -threshold) {                 // go to next card
       setX(-stepPx, true);
@@ -153,7 +163,8 @@ function initSlider(track, options) {
     new IntersectionObserver(entries => { inView = entries[0].isIntersecting; }).observe(shell);
   }
   setInterval(() => {
-    if (reduced || moving || dragging || hovering || document.hidden || !inView || !canSlide()) return;
+    if (reduced || moving || dragging || hovering || shell.contains(document.activeElement) ||
+        pagePopupOpeners.has("blog-modal-overlay") || document.hidden || !inView || !canSlide()) return;
     if (Date.now() - lastManual < opts.pauseAfterManual) return;
     goNext();
   }, opts.interval);
@@ -188,7 +199,7 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
     const imgs = CAROUSEL_DATA.images || [];
     if (imgs.length) {
       heroCarousel.innerHTML = imgs.map((item, i) => `
-        <div class="carousel-slide${i === 0 ? " active" : ""}" onclick="openCarouselLightbox(${i})">
+        <div class="carousel-slide${i === 0 ? " active" : ""}" role="button" tabindex="${i === 0 ? 0 : -1}" data-keyboard-preview aria-label="Open academy media ${i + 1}" onclick="openCarouselLightbox(${i}, this)">
           ${item.type === "video"
             ? `<video src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ""} autoplay muted loop playsinline preload="auto"></video>`
             : `<img src="${item.src}" alt="Academy photo ${i + 1}" loading="lazy" decoding="async">`}
@@ -201,12 +212,18 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
         let slideTimer = null;
 
         function goToNextSlide() {
+          if (heroCarousel.contains(document.activeElement) || pagePopupOpeners.has("lightbox-overlay")) {
+            slideTimer = setTimeout(goToNextSlide, 500);
+            return;
+          }
+          slides[slideIndex].tabIndex = -1;
           slides[slideIndex].classList.remove("active");
           const prevVideo = slides[slideIndex].querySelector("video");
           if (prevVideo) prevVideo.pause();
 
           slideIndex = (slideIndex + 1) % slides.length;
           slides[slideIndex].classList.add("active");
+          slides[slideIndex].tabIndex = 0;
           scheduleNext();
         }
 
@@ -218,7 +235,7 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
           if (currentItem.type === "video") {
             const videoEl = currentSlideEl.querySelector("video");
             videoEl.currentTime = 0;
-            videoEl.play();
+            videoEl.play().catch(() => {});
             videoEl.onended = goToNextSlide;
           } else {
             slideTimer = setTimeout(goToNextSlide, (CAROUSEL_DATA.intervalSeconds || 5) * 1000);
@@ -261,7 +278,7 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
   const mentorsList = document.getElementById("mentors-list");
   if (mentorsList && typeof MENTORS_DATA !== "undefined") {
     mentorsList.innerHTML = MENTORS_DATA.map((m, i) => `
-      <button type="button" class="glass faculty-card mentor-card" onclick="openMentorModal(${i})">
+      <button type="button" class="glass faculty-card mentor-card" onclick="openMentorModal(${i}, this)">
         ${m.photo
           ? `<img src="${m.photo}" alt="${escapeHTML(m.name)}" class="mentor-photo" loading="lazy" decoding="async">`
           : `<div class="mentor-photo mentor-initial">${escapeHTML(m.name[0])}</div>`}
@@ -285,7 +302,7 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
     galleryGrid.innerHTML = GALLERY_DATA.map((g, idx) => {
       const imgs = g.images && g.images.length ? g.images : (g.image ? [g.image] : []);
       if (imgs.length) {
-        return `<div class="glass gallery-item" style="cursor:pointer;position:relative;overflow:hidden;padding:0;" onclick="openLightbox(${idx})">
+        return `<div class="glass gallery-item" style="cursor:pointer;position:relative;overflow:hidden;padding:0;" role="button" tabindex="0" data-keyboard-preview onclick="openLightbox(${idx}, this)">
           ${imgs.map((src, i) => `<img src="${src}" alt="${escapeHTML(g.caption)}" class="gallery-slide${i === 0 ? " active" : ""}" loading="lazy" decoding="async">`).join("")}
           <div class="gallery-tag">${escapeHTML(g.caption)}${imgs.length > 1 ? ` (${imgs.length})` : ""}</div>
         </div>`;
@@ -486,10 +503,76 @@ if (heroOffer && typeof CAROUSEL_DATA !== "undefined") {
 // You don't need to edit anything here.
 // ============================================
 
+const pagePopupOpeners = new Map();
+
+function getTopPagePopup() {
+  for (const id of [...pagePopupOpeners.keys()].reverse()) {
+    const overlay = document.getElementById(id);
+    if (overlay?.style.display === "flex") return overlay;
+  }
+  return null;
+}
+
+const pagePopupCloseActions = {
+  "resource-modal-overlay": () => {
+    if (resourceModalStack.length) resourceModalBack(1);
+    else closeResourceModal();
+  },
+  "blog-modal-overlay": closeBlogModal,
+  "mentor-modal-overlay": closeMentorModal,
+  "lightbox-overlay": closeLightbox
+};
+
+// One early Escape handler. If nothing on the page is open, let the browser handle it.
+window.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const popup = getTopPagePopup();
+  const close = popup && pagePopupCloseActions[popup.id];
+  const menu = !popup && document.querySelector("#mainNav.nav-open");
+  const toggle = menu && document.getElementById("navToggle");
+  if (!close && !toggle) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.repeat) return;
+  if (close) close();
+  else {
+    toggle.click();
+    toggle.focus({ preventScroll: true });
+  }
+}, { capture: true });
+
+function focusPagePopup(id, opener, labelId) {
+  const overlay = document.getElementById(id);
+  const box = overlay.querySelector(".blog-modal-box") || overlay;
+  pagePopupOpeners.set(id, opener);
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  if (labelId) box.setAttribute("aria-labelledby", labelId);
+  else box.setAttribute("aria-label", "Gallery preview");
+  box.querySelector(".lightbox-close").focus({ preventScroll: true });
+}
+
+// A native video can contain multiple internal controls. Keep its natural Tab
+// behavior, but return to the close button once focus leaves that lightbox.
+document.addEventListener("focusin", event => {
+  if (!pagePopupOpeners.has("lightbox-overlay")) return;
+  const overlay = document.getElementById("lightbox-overlay");
+  if (getTopPagePopup() === overlay && !overlay.contains(event.target)) {
+    overlay.querySelector(".lightbox-close").focus({ preventScroll: true });
+  }
+});
+
+function restorePagePopupFocus(id) {
+  const opener = pagePopupOpeners.get(id);
+  pagePopupOpeners.delete(id);
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+}
+
 let lightboxImages = [];
 let lightboxIndex = 0;
 
-function openLightbox(itemIndex) {
+function openLightbox(itemIndex, opener = document.activeElement) {
   const item = GALLERY_DATA[itemIndex];
   const imgs = item.images && item.images.length ? item.images : (item.image ? [item.image] : []);
   if (!imgs.length) return;
@@ -498,9 +581,15 @@ function openLightbox(itemIndex) {
   updateLightboxImage();
   document.getElementById("lightbox-overlay").style.display = "flex";
   document.body.style.overflow = "hidden";
+  const overlay = document.getElementById("lightbox-overlay");
+  overlay.querySelectorAll(".lightbox-nav").forEach(button => {
+    button.hidden = lightboxImages.length < 2;
+    button.disabled = button.hidden;
+  });
+  focusPagePopup("lightbox-overlay", opener);
 }
 
-function openCarouselLightbox(itemIndex) {
+function openCarouselLightbox(itemIndex, opener = document.activeElement) {
   const imgs = CAROUSEL_DATA.images || [];
   if (!imgs.length) return;
   lightboxImages = imgs;
@@ -508,11 +597,19 @@ function openCarouselLightbox(itemIndex) {
   updateLightboxImage();
   document.getElementById("lightbox-overlay").style.display = "flex";
   document.body.style.overflow = "hidden";
+  const overlay = document.getElementById("lightbox-overlay");
+  overlay.querySelectorAll(".lightbox-nav").forEach(button => {
+    button.hidden = lightboxImages.length < 2;
+    button.disabled = button.hidden;
+  });
+  focusPagePopup("lightbox-overlay", opener);
 }
 
 function closeLightbox() {
   document.getElementById("lightbox-overlay").style.display = "none";
+  document.getElementById("lightbox-video").pause();
   document.body.style.overflow = "";
+  restorePagePopupFocus("lightbox-overlay");
 }
 
 function lightboxNext() {
@@ -535,7 +632,7 @@ function updateLightboxImage() {
     videoEl.style.display = "block";
     videoEl.src = current.src;
     videoEl.muted = true;
-    videoEl.play();
+    videoEl.play().catch(() => {});
   } else {
     videoEl.pause();
     videoEl.style.display = "none";
@@ -550,11 +647,10 @@ function updateLightboxImage() {
 
 document.addEventListener("keydown", function (e) {
   const overlay = document.getElementById("lightbox-overlay");
-  if (!overlay || overlay.style.display !== "flex") return;
-  if (e.key === "Escape") closeLightbox();
+  if (!overlay || getTopPagePopup() !== overlay) return;
   if (e.key === "ArrowRight") lightboxNext();
   if (e.key === "ArrowLeft") lightboxPrev();
-});
+}, true);
 
 function postStandards(post) {
   return Array.isArray(post.standards) && post.standards.length ? post.standards : ["All Students"];
@@ -613,7 +709,7 @@ function blogContentHTML(post) {
     : `<p>${escapeHTML(block.text)}</p>`).join("");
 }
 
-function openBlogModal(index) {
+function openBlogModal(index, opener = document.activeElement) {
   const post = ALL_BLOG_DATA[index];
   const modalMeta = document.getElementById("blog-modal-meta");
   if (modalMeta) modalMeta.innerHTML = blogMetaHTML(post);
@@ -623,6 +719,7 @@ function openBlogModal(index) {
   document.documentElement.classList.add("blog-modal-open");
   document.body.classList.add("blog-modal-open");
   document.body.style.overflow = "hidden";
+  focusPagePopup("blog-modal-overlay", opener, "blog-modal-title");
 }
 
 function closeBlogModal() {
@@ -630,35 +727,31 @@ function closeBlogModal() {
   document.documentElement.classList.remove("blog-modal-open");
   document.body.classList.remove("blog-modal-open");
   document.body.style.overflow = "";
+  restorePagePopupFocus("blog-modal-overlay");
 }
 
 document.addEventListener("click", function (event) {
   const card = event.target.closest("[data-blog-index]");
-  if (card) openBlogPost(Number(card.dataset.blogIndex));
+  if (card) openBlogPost(Number(card.dataset.blogIndex), card);
 });
 
 document.addEventListener("keydown", function (event) {
   const card = event.target.closest && event.target.closest("[data-blog-index]");
   if (card && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
-    openBlogPost(Number(card.dataset.blogIndex));
+    openBlogPost(Number(card.dataset.blogIndex), card);
   }
 });
 
-function openBlogPost(index) {
+function openBlogPost(index, opener) {
   const post = ALL_BLOG_DATA[index];
   const blocks = blogContentBlocks(post);
   if (blocks.length === 1 && blocks[0].type === "pdf") {
     window.open(blocks[0].file, "_blank", "noopener");
     return;
   }
-  openBlogModal(index);
+  openBlogModal(index, opener);
 }
-
-document.addEventListener("keydown", function (e) {
-  const overlay = document.getElementById("blog-modal-overlay");
-  if (overlay && overlay.style.display === "flex" && e.key === "Escape") closeBlogModal();
-});
 
 function resourceIcon(paths) {
   return `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block">${paths}</svg>`;
@@ -786,7 +879,7 @@ function renderResourceCards(container) {
   container.innerHTML = RESOURCES_DATA.map((standard, index) => {
     const count = getResourceFileCount(standard);
     return `
-      <button type="button" class="resource-standard-card" onclick="openResourceModal(${index})">
+      <button type="button" tabindex="0" class="resource-standard-card" onclick="openResourceModal(${index}, this)">
         <span class="resource-standard-name">${escapeHTML(standard.standard)}</span>
         <span class="resource-standard-description">${escapeHTML(standard.description || "")}</span>
         <span class="resource-card-footer">
@@ -798,6 +891,7 @@ function renderResourceCards(container) {
 }
 
 let resourceModalStack = [];
+let resourceModalPreviousOverflow = "";
 
 function escapeResourceAttribute(value) {
   return escapeHTML(String(value || "")).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -821,6 +915,7 @@ function setResourceModalView(tag, title, description, body, breadcrumb = []) {
       }).join("")}</div>`
     : "";
   const content = document.getElementById("resource-modal-content");
+  const focusWasInContent = content.contains(document.activeElement);
   content.innerHTML = `${descriptionMarkup}${breadcrumbMarkup}${body}`;
   content.scrollTop = 0;
   const box = document.querySelector("#resource-modal-overlay .resource-modal-box");
@@ -828,13 +923,27 @@ function setResourceModalView(tag, title, description, body, breadcrumb = []) {
   const canGoBack = resourceModalStack.length > 0;
   back.hidden = !canGoBack;
   box.classList.toggle("resource-modal-has-back", canGoBack);
+  // Changing views replaces the selected tile; keep keyboard focus in the popup.
+  if (box.parentElement.style.display === "flex" &&
+      (focusWasInContent || !box.contains(document.activeElement) || (back.hidden && document.activeElement === back))) {
+    const target = canGoBack ? back : box.querySelector(".blog-close");
+    target.focus({ preventScroll: true });
+  }
 }
 
-function openResourceModal(index) {
+function openResourceModal(index, opener = document.activeElement) {
+  const overlay = document.getElementById("resource-modal-overlay");
+  const box = overlay.querySelector(".resource-modal-box");
+  resourceModalPreviousOverflow = document.body.style.overflow;
   resourceModalStack = [];
   renderResourceTypes(index);
-  document.getElementById("resource-modal-overlay").style.display = "flex";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-labelledby", "resource-modal-tag resource-modal-title");
+  overlay.style.display = "flex";
   document.body.style.overflow = "hidden";
+  pagePopupOpeners.set(overlay.id, opener);
+  box.querySelector(".blog-close").focus({ preventScroll: true });
 }
 
 function renderResourceTypes(standardIndex) {
@@ -988,14 +1097,40 @@ function resourceModalBack(steps) {
 }
 
 function closeResourceModal() {
-  document.getElementById("resource-modal-overlay").style.display = "none";
+  const overlay = document.getElementById("resource-modal-overlay");
+  if (!overlay || overlay.style.display !== "flex") return;
+  overlay.style.display = "none";
   resourceModalStack = [];
-  document.body.style.overflow = "";
+  document.body.style.overflow = resourceModalPreviousOverflow;
+  restorePagePopupFocus(overlay.id);
 }
 
 document.addEventListener("keydown", function (e) {
-  const overlay = document.getElementById("resource-modal-overlay");
-  if (overlay && overlay.style.display === "flex" && e.key === "Escape") closeResourceModal();
+  if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey) return;
+  const overlay = getTopPagePopup();
+  if (!overlay) return;
+  const controls = [...overlay.querySelectorAll("button, a[href], video[controls], [tabindex]")]
+    .filter(el => el.tabIndex >= 0 && !el.matches(":disabled") &&
+      !el.closest("[hidden], [inert]") && el.getClientRects().length &&
+      getComputedStyle(el).visibility === "visible");
+  if (!controls.length) {
+    e.preventDefault();
+    return;
+  }
+
+  const current = controls.indexOf(document.activeElement);
+  // When a video is visible, let Tab reach its native playback controls.
+  const video = overlay.querySelector("video[controls]");
+  if (video?.getClientRects().length && current >= 0 &&
+      (document.activeElement === video || (e.shiftKey ? current > 0 : current < controls.length - 1))) return;
+
+  // Move focus ourselves inside the popup, not on the rest of the page.
+  e.preventDefault();
+  const direction = e.shiftKey ? -1 : 1;
+  const next = current < 0
+    ? (e.shiftKey ? controls.length - 1 : 0)
+    : (current + direction + controls.length) % controls.length;
+  controls[next].focus();
 });
 
 // ============================================
@@ -1047,6 +1182,8 @@ document.addEventListener("DOMContentLoaded", function () {
     toggleBtn.setAttribute("aria-label", "Open menu");
   }
 
+  // Opening the mobile menu makes its links the next Tab stops.
+  if (toggleBtn.parentElement === nav.parentElement) nav.before(toggleBtn);
   toggleBtn.setAttribute("aria-controls", "mainNav");
   toggleBtn.addEventListener("click", function () {
     const isOpen = nav.classList.toggle("nav-open");
@@ -1101,7 +1238,7 @@ function formatMentorLines(lines) {
   return html;
 }
 
-function openMentorModal(index) {
+function openMentorModal(index, opener = document.activeElement) {
   const m = MENTORS_DATA[index];
   document.getElementById("mentor-modal-photo").innerHTML = m.photo
     ? `<img src="${m.photo}" alt="${escapeHTML(m.name)}" class="mentor-modal-img">`
@@ -1110,14 +1247,41 @@ function openMentorModal(index) {
   document.getElementById("mentor-modal-content").innerHTML = formatMentorLines(m.lines);
   document.getElementById("mentor-modal-overlay").style.display = "flex";
   document.body.style.overflow = "hidden";
+  focusPagePopup("mentor-modal-overlay", opener, "mentor-modal-title");
 }
 
 function closeMentorModal() {
   document.getElementById("mentor-modal-overlay").style.display = "none";
   document.body.style.overflow = "";
+  restorePagePopupFocus("mentor-modal-overlay");
 }
 
-document.addEventListener("keydown", function (e) {
-  const o = document.getElementById("mentor-modal-overlay");
-  if (o && o.style.display === "flex" && e.key === "Escape") closeMentorModal();
+// Preserve natural keyboard order, including browsers that skip implicit links/buttons.
+document.addEventListener("DOMContentLoaded", () => {
+  const selector = "a[href]:not([tabindex]), button:not([tabindex]), input:not([tabindex]), select:not([tabindex]), textarea:not([tabindex]), video[controls]:not([tabindex])";
+  const setTabStop = el => { el.tabIndex = 0; };
+  const scan = root => {
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    if (root.matches(selector)) setTabStop(root);
+    root.querySelectorAll(selector).forEach(setTabStop);
+  };
+  scan(document.body);
+  const keyboardStyle = document.createElement("style");
+  keyboardStyle.textContent = ":is(a[href],button,[role=button]):focus-visible{outline:2px solid var(--mauve,#75495b);outline-offset:2px} :is(.carousel-slide,.blog-card):focus-visible{outline-offset:-4px}";
+  document.head.appendChild(keyboardStyle);
+  const observer = new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === "childList") change.addedNodes.forEach(scan);
+      else if (change.target.matches(selector)) setTabStop(change.target);
+    }
+  });
+  observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+});
+
+document.addEventListener("keydown", event => {
+  const tile = event.target.closest?.("[data-keyboard-preview]");
+  if (tile && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    if (!event.repeat) tile.click();
+  }
 });
