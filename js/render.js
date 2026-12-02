@@ -706,6 +706,7 @@ const RESOURCE_TYPE_INFO = {
   "Textbook": [resourceImageIcon("textbook"), "Subject-wise books and chapters"],
   "Modules": [resourceImageIcon("textbook"), "Subject-wise books and chapters"],
   "PYQ": [resourceImageIcon("pyq"), "Past papers arranged by subject"],
+  "Model Question Papers": [resourceImageIcon("pyq"), "Board level model question papers arranged by subject"],
   "Important Questions": [resourceImageIcon("important-questions"), "High-priority exam practice"],
   "Notes 🌟": [resourceImageIcon("notes"), "Quick revision notes by subject"],
   "Objective booklet": [resourceImageIcon("objective-booklet"), "All objective at one place"],
@@ -723,7 +724,7 @@ const RESOURCE_SUBJECT_ICON_MAP = {
   "Mathematics": resourceImageIcon("mathematics"),
   "Science & Technology": resourceImageIcon("science-technology"),
   "History & Political Science": resourceImageIcon("history-political-science"),
-  "Geography & Economics": resourceImageIcon("geography-economics"),
+  "Geography": resourceImageIcon("geography"),
   "Information & Communication Technology": resourceImageIcon("ict"),
   "Economics": resourceImageIcon("economics"),
   "Book-Keeping & Accountancy": resourceImageIcon("book-keeping-accountancy"),
@@ -738,16 +739,43 @@ const RESOURCE_SUBJECT_ICON_MAP = {
   "Fundamentals of Accounting": resourceImageIcon("fundamentals-of-accounting"),
   "Economic and Business Environment": resourceImageIcon("economic-business-environment"),
   "Business Laws & Management": resourceImageIcon("business-laws-management"),
-  "Business Mathematics & Statistics": resourceImageIcon("business-mathematics-statistics"),
-  "Business Economics & Management": resourceImageIcon("business-economics-management")
+  "Fundamentals of Business Laws and Business Communication": resourceImageIcon("business-laws"),
+  "Fundamentals of Financial and Cost Accounting": resourceImageIcon("fundamentals-of-accounting"),
+  "Fundamentals of Business Mathematics & Statistics": resourceImageIcon("business-mathematics-statistics"),
+  "Fundamentals of Business Economics & Management": resourceImageIcon("business-economics-management")
 };
 
 function resourceSubjectIcon(subjectName) {
   return RESOURCE_SUBJECT_ICON_MAP[subjectName] || RESOURCE_ICONS.book;
 }
 
+function resourceNodeChildren(node) {
+  if (Array.isArray(node?.items)) return node.items;
+  if (Array.isArray(node?.children)) return node.children;
+  if (Array.isArray(node?.parts)) return node.parts;
+  // Also treat files: [{ name, files: [...] }] as nested folders.
+  // A regular PDF list stays a flat list because each PDF has a file path.
+  if (Array.isArray(node?.files) && node.files.some(entry =>
+    entry && !entry.file && (
+      Array.isArray(entry.items) ||
+      Array.isArray(entry.children) ||
+      Array.isArray(entry.parts) ||
+      Array.isArray(entry.files)
+    )
+  )) return node.files;
+  return null;
+}
+
+function countResourceFiles(node) {
+  if (!node || typeof node !== "object") return 0;
+  if (node.file) return 1;
+  const children = resourceNodeChildren(node);
+  if (children) return children.reduce((total, child) => total + countResourceFiles(child), 0);
+  return Array.isArray(node.files) ? node.files.length : 0;
+}
+
 function countSubjectFiles(subjects) {
-  return (subjects || []).reduce((total, subject) => total + (subject.files || []).length, 0);
+  return (subjects || []).reduce((total, subject) => total + countResourceFiles(subject), 0);
 }
 
 function getResourceFileCount(standard) {
@@ -844,17 +872,24 @@ function renderResourceSubjects(standardIndex, resourceIndex) {
   }
 
   const body = `<div class="resource-tile-grid">${subjects.map((subject, subjectIndex) => {
-    const files = subject.files || [];
+    const children = resourceNodeChildren(subject);
+    const files = children || (Array.isArray(subject.files) ? subject.files : []);
     const icon = `<span class="resource-tile-icon">${resourceSubjectIcon(subject.name)}</span>`;
-    if (files.length === 1) {
-      const label = files[0].label || files[0].year || "PDF";
+    if (files.length === 1 && files[0].file) {
+      const label = files[0].label || files[0].year || files[0].name || "PDF";
       return `<a class="resource-tile" href="${escapeResourceAttribute(files[0].file)}" target="_blank" rel="noopener">
         ${icon}<span class="resource-tile-text"><strong>${escapeHTML(subject.name)}</strong><small>${escapeHTML(label)} · <span class="resource-open-label">View PDF</span></small></span>
       </a>`;
     }
-    if (files.length > 1) {
+    if (children && !countResourceFiles(subject)) {
+      return `<div class="resource-tile resource-tile-empty">
+        ${icon}<span class="resource-tile-text"><strong>${escapeHTML(subject.name)}</strong><small>Coming soon</small></span>
+      </div>`;
+    }
+    if (files.length > 1 || children) {
+      const count = countResourceFiles(subject);
       return `<button type="button" class="resource-tile" data-subject-index="${subjectIndex}">
-        ${icon}<span class="resource-tile-text"><strong>${escapeHTML(subject.name)}</strong><small>${files.length} files</small></span>
+        ${icon}<span class="resource-tile-text"><strong>${escapeHTML(subject.name)}</strong><small>${count ? `${count} files` : "Coming soon"}</small></span>
       </button>`;
     }
     return `<div class="resource-tile resource-tile-empty">
@@ -867,26 +902,79 @@ function renderResourceSubjects(standardIndex, resourceIndex) {
     button.addEventListener("click", function () {
       const subjectIndex = Number(button.dataset.subjectIndex);
       resourceModalStack.push(() => renderResourceSubjects(standardIndex, resourceIndex));
-      renderResourceFiles(standardIndex, resourceIndex, subjectIndex, subjects[subjectIndex]);
+      const subject = subjects[subjectIndex];
+      renderResourceFiles(standardIndex, resourceIndex, subject, [standard.standard, resource.type, subject.name]);
     });
   });
 }
 
-function renderResourceFiles(standardIndex, resourceIndex, subjectIndex, subject) {
+function resourceFileLabel(file) {
+  return file.label || file.year || file.name || "PDF";
+}
+
+function resourceChoiceTitle(entries) {
+  const labels = entries.map(entry => String(resourceFileLabel(entry)));
+  if (labels.length && labels.every(label => /\b(19|20)\d{2}\b/.test(label))) return "Choose a year";
+  if (labels.length && labels.every(label => /^chapter\b/i.test(label))) return "Choose a chapter";
+  if (labels.length && labels.every(label => /^part\b/i.test(label))) return "Choose a part";
+  return "Choose an item";
+}
+
+function resourceChoiceDescription(title) {
+  if (title === "Choose a year") return "Select the paper year you want to open.";
+  if (title === "Choose a chapter") return "Select the chapter you want to open.";
+  if (title === "Choose a part") return "Select the part you want to open.";
+  return "Select an item to continue.";
+}
+
+function renderResourceFiles(standardIndex, resourceIndex, node, breadcrumb) {
   const standard = RESOURCES_DATA[standardIndex];
   const resource = standard.resources[resourceIndex];
-  const body = `<div class="resource-file-list">${subject.files.map(file => `
-    <a class="resource-year-button" href="${escapeResourceAttribute(file.file)}" target="_blank" rel="noopener">
-      <span>${escapeHTML(file.label || file.year || "PDF")}</span><span class="resource-open">View PDF</span>
-    </a>`).join("")}</div>`;
-  const labels = subject.files.map(file => String(file.label || file.year || ""));
-  const allYears = labels.every(label => /\b(19|20)\d{2}\b/.test(label));
-  const allChapters = labels.every(label => /^chapter\b/i.test(label));
-  const title = allYears ? "Choose a year" : allChapters ? "Choose a chapter" : "Choose an item";
-  const description = allYears
-    ? "Select the paper year you want to open."
-    : allChapters ? "Select the chapter you want to open." : "Select the file you want to open.";
-  setResourceModalView(subject.name, title, description, body, [standard.standard, resource.type, subject.name]);
+  const nested = resourceNodeChildren(node);
+  const entries = nested || (Array.isArray(node.files) ? node.files : []);
+  const title = resourceChoiceTitle(entries);
+  const description = resourceChoiceDescription(title);
+  const tag = node.name || breadcrumb[breadcrumb.length - 1] || resource.type;
+  let body;
+
+  if (!entries.length) {
+    body = '<p class="resource-modal-empty">Coming soon</p>';
+  } else if (entries.every(entry => entry && entry.file)) {
+    body = `<div class="resource-file-list">${entries.map(file => `
+      <a class="resource-year-button" href="${escapeResourceAttribute(file.file)}" target="_blank" rel="noopener">
+        <span>${escapeHTML(resourceFileLabel(file))}</span><span class="resource-open">View PDF</span>
+      </a>`).join("")}</div>`;
+  } else {
+    body = `<div class="resource-tile-grid">${entries.map((entry, entryIndex) => {
+      if (entry && entry.file) {
+        const label = resourceFileLabel(entry);
+        return `<a class="resource-tile" href="${escapeResourceAttribute(entry.file)}" target="_blank" rel="noopener">
+          <span class="resource-tile-icon">${RESOURCE_ICONS.book}</span>
+          <span class="resource-tile-text"><strong>${escapeHTML(label)}</strong><small class="resource-open-label">View PDF</small></span>
+        </a>`;
+      }
+      const childCount = countResourceFiles(entry);
+      if (!childCount) {
+        return `<div class="resource-tile resource-tile-empty">
+          <span class="resource-tile-icon">${RESOURCE_ICONS.book}</span>
+          <span class="resource-tile-text"><strong>${escapeHTML(entry.name || "Folder")}</strong><small>Coming soon</small></span>
+        </div>`;
+      }
+      return `<button type="button" class="resource-tile" data-folder-index="${entryIndex}">
+        <span class="resource-tile-icon">${RESOURCE_ICONS.book}</span>
+        <span class="resource-tile-text"><strong>${escapeHTML(entry.name || "Folder")}</strong><small>${childCount ? `${childCount} files` : "Coming soon"}</small></span>
+      </button>`;
+    }).join("")}</div>`;
+  }
+
+  setResourceModalView(tag, title, description, body, breadcrumb);
+  document.querySelectorAll("#resource-modal-content [data-folder-index]").forEach(button => {
+    button.addEventListener("click", function () {
+      const child = entries[Number(button.dataset.folderIndex)];
+      resourceModalStack.push(() => renderResourceFiles(standardIndex, resourceIndex, node, breadcrumb));
+      renderResourceFiles(standardIndex, resourceIndex, child, breadcrumb.concat(child.name || "Folder"));
+    });
+  });
 }
 
 // steps = how many screens to go back (breadcrumb links pass 1, 2, ...)

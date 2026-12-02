@@ -315,6 +315,33 @@ names are prefilled for all six standards; remove any that your classes do not
 offer, or add your exact language/options. You do not need to edit HTML, CSS,
 or JavaScript to add standards, subjects, years, chapters, or PDFs.
 
+### Add an optional Part or any extra folder step
+
+Use this when one subject needs another level, such as **Subject → Part → Year → PDF**. In `data/resources.js`, give the subject an `items` list. Each named folder gets its own `items` list; keep nesting it for as many levels as you need. A PDF entry has `label` and `file` and opens directly when clicked.
+
+```js
+{
+  name: "Mathematics",
+  items: [
+    {
+      name: "Part 1 (Algebra)",
+      items: [
+        { label: "2026", file: "assets/resources/STD X/PYQ/2026/Mathematics 1.pdf" },
+        { label: "2025", file: "assets/resources/STD X/PYQ/2025/Mathematics 1.pdf" }
+      ]
+    },
+    {
+      name: "Part 2 (Geometry)",
+      items: [
+        { label: "2026", file: "assets/resources/STD X/PYQ/2026/Mathematics 2.pdf" }
+      ]
+    }
+  ]
+}
+```
+
+To add another level, place a named folder inside `items` and give that folder its own `items` list. For example, Part → Paper → Year → PDF. Subjects without `items` keep the current behavior: one PDF opens directly, and multiple PDFs show their year/chapter choices. The existing `parts: [...]` format is also supported.
+
 The same round **X** close button is used by the gallery, mentor, blog, and
 resource popups. To restyle all of them together, edit `.lightbox-close` in
 `css/style.css`. No sample PDFs are included in this project.
